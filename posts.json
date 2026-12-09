@@ -1,5 +1,16 @@
 [
   {
+    "id": 30,
+    "title": "hey hi",
+    "date": "December 9, 2026",
+    "body": "I am doing well, better than before. Not sure of it's the end of SAD or just general energy shifts but things are pretty good right now. Here's the song I was listening to yesterday when I did that thing where you look up at the sky and feel grateful to be alive. \n\n ily world",
+    "image": "iminyourmindfuzz.jpg",
+    "audioUrl": "assets/mp3s/Am I in Heaven.mp3",
+    "audioTitle": "King Gizzard & The Lizard Wizard - Am I in Heaven?",
+    "tags": "music, personal",
+    "rating": "★★★★★"
+  },
+  {
     "id": 29,
     "title": "the fall",
     "date": "November 17, 2026",
