@@ -140,7 +140,20 @@ async function loadPosts() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     const posts = await response.json();
-    window.blogPosts = Array.isArray(posts) ? posts : [];
+    const tagToInclude = document.body.dataset.postTag?.toLowerCase();
+    const tagToExclude = document.body.dataset.excludePostTag?.toLowerCase();
+    window.blogPosts = Array.isArray(posts)
+      ? posts.filter((post) => {
+          const tags =
+            typeof post.tags === "string"
+              ? post.tags.split(",").map((tag) => tag.trim().toLowerCase())
+              : [];
+          return (
+            (!tagToInclude || tags.includes(tagToInclude)) &&
+            (!tagToExclude || !tags.includes(tagToExclude))
+          );
+        })
+      : [];
   } catch (error) {
     console.error("Failed to load posts:", error);
     window.blogPosts = [];
