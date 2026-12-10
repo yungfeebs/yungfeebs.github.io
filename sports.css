@@ -2,11 +2,11 @@ html {
   margin: 0;
   min-height: 100%;
   background-color: #000;
-  background-image: url("assets/stars.gif");
+  background-image: url("assets/sportsbgs/sports-wallpaper.png");
   background-repeat: repeat;
-  background-position: center 0px;
+  background-position: 0 0;
   background-attachment: fixed;
-  background-size: auto;
+  background-size: 207px 333px;
   color: #fff;
   font-family: monospace;
 }
@@ -95,11 +95,21 @@ img {
   width: 100%;
   margin: 0 auto;
   padding: 1.25rem 1.5rem;
-  background: rgba(0, 0, 0, 0.72);
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
+  color: #25211d;
+  background: #f5f1e8;
+  border-radius: 0;
+  border: 2px solid #e97824;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.post-card p,
+.post-card span,
+.post-card .post-body {
+  color: #25211d;
+}
+
+.post-card a {
+  color: #a64b12;
 }
 
 .post-card header {
@@ -131,7 +141,7 @@ img {
 }
 
 .share-button {
-  color: #ccc;
+  color: #a64b12;
   font-size: 0.65rem;
   background: transparent;
   border: none;
@@ -144,7 +154,7 @@ img {
 }
 
 .share-button:hover:not(:disabled) {
-  color: #fff;
+  color: #e97824;
 }
 
 .share-button:disabled {

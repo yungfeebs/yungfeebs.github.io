@@ -1,4 +1,4 @@
-const constellationFiles = [
+const defaultConstellationFiles = [
   "curse.png",
   "see.png",
   "space.png",
@@ -15,9 +15,28 @@ const constellationFiles = [
   "minusra.png",
 ];
 
+const sportsConstellationFiles = [
+  "steelersskull.gif",
+  "steelers.gif",
+  "skt.gif",
+  "osu.gif",
+  "melo.gif",
+  "mang0-stomp.gif",
+  "lowresdunk.gif",
+  "ferrari.gif",
+  "basketballsmile.gif",
+  "ant.gif",
+  "ab.gif",
+];
+
+const isSportsPage = document.body.dataset.constellationSet === "sports";
+const constellationFiles = isSportsPage
+  ? sportsConstellationFiles
+  : defaultConstellationFiles;
+
 const constellationConfig = {
-  imageDir: "assets/constellations",
-  maxWidth: 1000,
+  imageDir: isSportsPage ? "assets/sportsgifs" : "assets/constellations",
+  maxWidth: isSportsPage ? 300 : 1000,
   visibleCount: 5,
 };
 
@@ -48,6 +67,13 @@ function pickRandomFiles(files, count) {
 }
 
 function randomSideLeft() {
+  if (isSportsPage) {
+    const onLeft = Math.random() < 0.5;
+    return onLeft
+      ? `${2 + Math.random() * 5}%`
+      : `${63 + Math.random() * 5}%`;
+  }
+
   const onLeft = Math.random() < 0.5;
   if (onLeft) {
     return `${-10 + Math.random() * 10}%`;
@@ -94,7 +120,10 @@ function placeConstellations() {
     const viewportOffset = Math.random() * Math.max(viewportHeight * 0.75, 1);
     img.dataset.documentTop = `${viewportOffset + revealScrollY * constellationScrollRate}`;
 
-    img.style.maxWidth = `${constellationConfig.maxWidth}px`;
+    const maxWidth = isSportsPage
+      ? Math.min(constellationConfig.maxWidth, window.innerWidth * 0.3)
+      : constellationConfig.maxWidth;
+    img.style.maxWidth = `${maxWidth}px`;
     layer.appendChild(img);
   });
 
