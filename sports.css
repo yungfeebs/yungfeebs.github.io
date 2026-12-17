@@ -2,7 +2,7 @@ html {
   margin: 0;
   min-height: 100%;
   background-color: #000;
-  background-image: url("assets/sportsbgs/sports-wallpaper.png");
+  background-image: url("assets/turf.jpg");
   background-repeat: repeat;
   background-position: 0 0;
   background-attachment: fixed;
@@ -96,7 +96,7 @@ img {
   margin: 0 auto;
   padding: 1.25rem 1.5rem;
   color: #25211d;
-  background: #f5f1e8;
+  background: #f5deb3;
   border-radius: 0;
   border: 2px solid #e97824;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
